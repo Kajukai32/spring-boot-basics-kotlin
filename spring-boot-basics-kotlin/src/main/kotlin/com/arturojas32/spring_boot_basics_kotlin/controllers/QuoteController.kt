@@ -4,6 +4,7 @@ import com.arturojas32.spring_boot_basics_kotlin.data.QuoteDto
 import com.arturojas32.spring_boot_basics_kotlin.exceptions.QuoteNotFoundException
 import com.arturojas32.spring_boot_basics_kotlin.repository.QuoteRepository
 import com.arturojas32.spring_boot_basics_kotlin.service.QuotesService
+import jakarta.validation.Valid
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -56,7 +57,7 @@ class QuoteController(
 
 
     @PostMapping
-    open fun postQuote(@RequestBody quoteDto: QuoteDto): QuoteDto {
+    open fun postQuote(@Valid @RequestBody quoteDto: QuoteDto): QuoteDto {
         return quotesService.insertQuote(quoteDto)
 
     }
