@@ -1,7 +1,7 @@
 package com.arturojas32.spring_boot_basics_kotlin.service
 
 import com.arturojas32.spring_boot_basics_kotlin.config.QuotesConfig
-import com.arturojas32.spring_boot_basics_kotlin.data.QuoteDto
+import com.arturojas32.spring_boot_basics_kotlin.data.local.QuoteDto
 import com.arturojas32.spring_boot_basics_kotlin.exceptions.QuoteNotFoundException
 import com.arturojas32.spring_boot_basics_kotlin.repository.QuoteRepository
 import org.springframework.beans.factory.annotation.Value

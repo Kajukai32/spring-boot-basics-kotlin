@@ -1,6 +1,5 @@
-package com.arturojas32.spring_boot_basics_kotlin.data
+package com.arturojas32.spring_boot_basics_kotlin.data.local
 
-import com.arturojas32.spring_boot_basics_kotlin.Password
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.Pattern
 import org.hibernate.validator.constraints.Length

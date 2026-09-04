@@ -1,15 +1,10 @@
 package com.arturojas32.spring_boot_basics_kotlin.controllers
 
-import com.arturojas32.spring_boot_basics_kotlin.data.QuoteDto
-import com.arturojas32.spring_boot_basics_kotlin.exceptions.QuoteNotFoundException
-import com.arturojas32.spring_boot_basics_kotlin.repository.QuoteRepository
+import com.arturojas32.spring_boot_basics_kotlin.data.local.QuoteDto
 import com.arturojas32.spring_boot_basics_kotlin.service.QuotesService
 import jakarta.validation.Valid
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.http.HttpStatus
-import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Component
-import org.springframework.stereotype.Service
 import org.springframework.web.bind.annotation.*
 import org.springframework.web.client.RestTemplate
 import org.springframework.web.server.ResponseStatusException

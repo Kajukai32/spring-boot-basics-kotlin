@@ -1,6 +1,6 @@
 package com.arturojas32.spring_boot_basics_kotlin.repository
 
-import com.arturojas32.spring_boot_basics_kotlin.data.QuoteDto
+import com.arturojas32.spring_boot_basics_kotlin.data.local.QuoteDto
 import org.springframework.stereotype.Repository
 
 @Repository
