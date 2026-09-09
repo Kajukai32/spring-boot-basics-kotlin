@@ -13,31 +13,34 @@ class QuotesService(
     @param:Value($$"${MY_CUSTOM_ENV_VARIABLE}") private val customEnvVar: String,
     private val quotesConfig: QuotesConfig
 ) {
-
     init {
         println("Spring Boot backend running in custom environment variable:  $customEnvVar")
         println(quotesConfig)
     }
 
+    fun getQuotes(): List<QuoteDto> {
+
+        return quotesRepository.findAll().map { quoteEntity -> quoteEntity.toDto() }
+
+    }
+
     fun insertQuote(quote: QuoteDto): QuoteDto {
-        return quotesRepository.insertQuote(quote)
+        return quotesRepository.save(quote.toEntity().apply { this.id = 0 }).toDto()
     }
 
     fun updateQuote(quote: QuoteDto): QuoteDto {
-        return quotesRepository.updateQuote(quote)
+        return quotesRepository.save(quote.toEntity()).toDto()
     }
 
     fun deleteQuote(id: Long) {
-        return if (quotesRepository.deleteQuote(id) != null) {
-            //??//
-        } else {
-            throw QuoteNotFoundException(id)
-        }
-    }
 
-    fun loadQuotes(): List<QuoteDto> {
+        quotesRepository.deleteById(id)
 
-        return quotesRepository.loadQuotes()
+//        return if (quotesRepository.deleteQuote(id) != null) {
+//            //??//
+//        } else {
+//            throw QuoteNotFoundException(id)
+//        }
     }
 }
 

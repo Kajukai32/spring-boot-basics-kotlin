@@ -1,13 +1,13 @@
+spring.jpa.open-in-view: false
 spring:
   application:
     name: spring-boot-basics-kotlin
+
   datasource:
-    url: "jdbc:postgresql://db.rymdictmxxjzidmncflb.supabase.co:5432/postgres"
-#    url: "jdbc:postgresql://db.rymdictmxxjzidmncflb.supabase.co:5432/postgres?user=postgres&password=[YOUR_PASSWORD]"
-    username: "postgres"
+    url: "jdbc:postgresql://aws-0-us-east-2.pooler.supabase.com:5432/postgres?sslmode=require"
+    username: "postgres.rymdictmxxjzidmncflb"
     password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
-
 
 quotes:
   search:

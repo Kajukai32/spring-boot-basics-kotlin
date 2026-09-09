@@ -16,11 +16,11 @@ class QuoteEntity(
     var id: Long = 0,
 
     @Column(nullable = false)
-    val content: String = "",
+    var content: String = "",
 
     @Column(nullable = false)
-    val author: String = "Jhon Doe",
+    var author: String = "Jhon Doe",
 
     @CreationTimestamp
-    val creationDate: Instant = Instant.now(),
+    var creationDate: Instant = Instant.now(),
 )
