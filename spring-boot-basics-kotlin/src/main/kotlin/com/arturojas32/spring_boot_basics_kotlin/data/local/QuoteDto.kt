@@ -6,7 +6,7 @@ import org.hibernate.validator.constraints.Length
 
 
 data class QuoteDto(
-    @field:Length(min = 5, max = 255, message = "the quote content length must be between 5 and 255")
+    @field:Length(min = 3, max = 255, message = "the quote content length must be between 3 and 255")
     val content: String,
     @field:Min(1)
     val id: Long,

@@ -18,10 +18,16 @@ class QuotesService(
         println(quotesConfig)
     }
 
-    fun getQuotes(): List<QuoteDto> {
+    fun getQuotes(query: String?): List<QuoteDto> {
 
-        return quotesRepository.findAll().map { quoteEntity -> quoteEntity.toDto() }
-
+        return if (query != null) {
+            quotesRepository.searchQueries(query).map { it.toDto() }
+        } else {
+            quotesRepository
+                .findAll()
+                .map { quoteEntity -> quoteEntity.toDto() }
+            //you could .filter here, but it will charge the local with all the quotes, and just then filter it, ask for the list filtered instead
+        }
     }
 
     fun insertQuote(quote: QuoteDto): QuoteDto {

@@ -39,7 +39,7 @@ class QuoteController(
         @RequestParam("q", required = false) query: String?
     ): List<QuoteDto> {
 
-        val quotes = quotesService.getQuotes()
+        val quotes = quotesService.getQuotes(query)
         return if (query != null) {
             quotes.filter { quote ->
                 quote.content?.contains(query, ignoreCase = true) ?: false
